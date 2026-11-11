@@ -47,6 +47,7 @@ With a [composite key](/en/docs/tokenflux/composite-key), the model ID needs a p
 
 ## Related Pages
 
+- [Usage API](/en/docs/api/usage)
 - [Create API Key](/en/docs/tokenflux/create-apikey) - get a key first
 - [Quickstart](/en/docs/quickstart) - pick an integration path by client
 - [Troubleshooting](/en/docs/troubleshooting) - what to check when a client cannot connect

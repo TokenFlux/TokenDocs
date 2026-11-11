@@ -47,6 +47,7 @@ OpenAI 格式和 Anthropic 格式不接受通过查询参数传 Key，会返回 
 
 ## 相关入口
 
+- [查询用量 API](/docs/api/usage)
 - [创建 API Key](/docs/tokenflux/create-apikey) — 先拿到密钥
 - [快速开始](/docs/quickstart) — 按客户端选择接入方式
 - [排障](/docs/troubleshooting) — 连不上或配置无效时的排查顺序

@@ -47,6 +47,10 @@ export const sidebar = {
       ],
     },
     {
+      text: 'API 文档',
+      items: [{ text: '查询用量', link: '/docs/api/usage' }],
+    },
+    {
       text: '账户与费用',
       items: [
         { text: '计费说明', link: '/docs/tokenflux/billing' },
@@ -111,6 +115,10 @@ export const enSidebar = {
         { text: 'Composite Key', link: '/en/docs/tokenflux/composite-key' },
         { text: 'Fast Mode', link: '/en/docs/tokenflux/fast-mode' },
       ],
+    },
+    {
+      text: 'API Reference',
+      items: [{ text: 'Query Usage', link: '/en/docs/api/usage' }],
     },
     {
       text: 'Account & Billing',
