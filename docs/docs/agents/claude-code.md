@@ -1,6 +1,6 @@
 ---
 verifiedAt: '2026-10-13'
-verifiedWith: 'macOS 27.0.1（arm64）；Claude Code 2.1.289；settings.json 手动配置、ANTHROPIC_AUTH_TOKEN 认证、claude-sonnet-4-6 对话。'
+verifiedWith: 'macOS 27.0.1（arm64）；Claude Code 2.1.289；settings.json 手动配置、ANTHROPIC_AUTH_TOKEN 认证、claude-sonnet-5-5 对话。'
 ---
 
 # Claude Code 使用指南

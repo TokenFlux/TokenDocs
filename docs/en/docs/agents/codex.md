@@ -1,6 +1,6 @@
 ---
 verifiedAt: '2026-10-11'
-verifiedWith: 'macOS 27.0.1 (arm64); Codex CLI 0.162.1; manual provider configuration with a temporary CODEX_API_KEY credential; gpt-6-astra in the ChatGPT group returned OK through Responses, confirmed in usage logs.'
+verifiedWith: 'macOS 27.0.1 (arm64); Codex CLI 0.162.1; manual provider configuration with a temporary CODEX_API_KEY credential; gpt-6.2-astra in the ChatGPT group returned OK through Responses, confirmed in usage logs.'
 ---
 
 # Codex Guide
@@ -100,14 +100,14 @@ Start `Codex` or `Codex App` once first so it can initialize the config director
 
 **Step 2: Write `config.toml`**
 
-Use `gpt-6-astra` or `gpt-6.1-sol`, depending on the models supported by your key’s group. The example below uses `gpt-6-astra`.
+Use `gpt-6.2-astra` or `gpt-6.2-sol`, depending on the models supported by your key’s group. The example below uses `gpt-6.2-astra`.
 
 Create or edit `config.toml` in the config directory, and make sure the following content is near the top of the file:
 
 ```toml
 model_provider = "tokenflux"
-model = "gpt-6-astra"
-review_model = "gpt-6-astra"
+model = "gpt-6.2-astra"
+review_model = "gpt-6.2-astra"
 model_reasoning_effort = "xhigh"
 
 [model_providers.tokenflux]
@@ -185,7 +185,7 @@ You can also send the following to `Codex` and let it handle installation and co
 ```text
 Install this skill: https://github.com/smartcmd/codex-context-window
 
-Then set the context window of gpt-6-astra to 1M, with the auto-compaction threshold at 900k.
+Then set the context window of gpt-6.2-astra to 1M, with the auto-compaction threshold at 900k.
 ```
 
 ### Configure the Models
@@ -193,7 +193,7 @@ Then set the context window of gpt-6-astra to 1M, with the auto-compaction thres
 Start a new task so `Codex` discovers the skill, then send:
 
 ```text
-Set the context window of gpt-6-astra to 1M, with the auto-compaction threshold at 900k.
+Set the context window of gpt-6.2-astra to 1M, with the auto-compaction threshold at 900k.
 ```
 
 The skill confirms the target models, raw window size, effective-window percentage, and auto-compaction policy before writing anything. Leave the effective percentage at its default of `95%` (a 1M raw window gives `950000` usable tokens, matching the status bar display). Restart `Codex` once it is done.
@@ -207,6 +207,6 @@ The skill confirms the target models, raw window size, effective-window percenta
 
 ## About codex-auto-review
 
-The `ChatGPT`, `ChatGPT (Azure)`, and `ChatGPT (不稳定)` groups currently redirect `codex-auto-review` to `gpt-6.1-sol` by default.
+The `ChatGPT`, `ChatGPT (Azure)`, and `ChatGPT (不稳定)` groups currently redirect `codex-auto-review` to `gpt-6.2-sol` by default.
 
 To use another model, configure a model redirect for your key on the [API keys page](https://tokenflux.dev/keys). The target model must be available in the selected group; check its price in the [model marketplace](https://tokenflux.dev/models).

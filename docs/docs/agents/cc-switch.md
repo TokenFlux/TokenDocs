@@ -1,6 +1,6 @@
 ---
 verifiedAt: '2026-10-14'
-verifiedWith: 'macOS 27.0.1（arm64）；CC-Switch 4.0.8、Codex CLI 0.162.1；控制台导入、供应商切换、余额查询、gpt-6-astra 对话。'
+verifiedWith: 'macOS 27.0.1（arm64）；CC-Switch 4.0.8、Codex CLI 0.162.1；控制台导入、供应商切换、余额查询、gpt-6.2-astra 对话。'
 ---
 
 # CC-Switch

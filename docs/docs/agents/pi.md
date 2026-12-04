@@ -1,6 +1,6 @@
 ---
 verifiedAt: '2026-10-11'
-verifiedWith: 'macOS 27.0.1（arm64）；Pi 1.0.4；隔离配置目录中以 models.json 覆盖 openai，auth.json 保存 API Key；gpt-6-astra 无工具最小请求返回 OK，已核对使用记录。'
+verifiedWith: 'macOS 27.0.1（arm64）；Pi 1.0.4；隔离配置目录中以 models.json 覆盖 openai，auth.json 保存 API Key；gpt-6.2-astra 无工具最小请求返回 OK，已核对使用记录。'
 ---
 
 # Pi 使用指南
@@ -50,7 +50,7 @@ pi --version
 按 [创建 API Key 教程](/docs/tokenflux/create-apikey) 创建一张 API Key，选择 `ChatGPT` 分组。
 
 ::: tip 模型可用性
-本教程以 `gpt-6-astra` 为例。完整可用模型列表请以 [模型广场](https://tokenflux.dev/models) 和所选 Key 分组实际支持的模型为准。
+本教程以 `gpt-6.2-astra` 为例。完整可用模型列表请以 [模型广场](https://tokenflux.dev/models) 和所选 Key 分组实际支持的模型为准。
 :::
 
 ### 2. 配置 models.json
@@ -94,7 +94,7 @@ Pi 会把凭据保存至 `~/.pi/agent/auth.json`（Windows 为 `%USERPROFILE%\.p
 运行以下命令检查 Pi 中匹配的模型：
 
 ```bash
-pi --list-models gpt-6-astra
+pi --list-models gpt-6.2-astra
 ```
 
 ### 交互启动
@@ -102,7 +102,7 @@ pi --list-models gpt-6-astra
 指定 provider 和模型启动交互会话：
 
 ```bash
-pi --provider openai --model gpt-6-astra
+pi --provider openai --model gpt-6.2-astra
 ```
 
 启动 Pi 之后，也可以在交互界面中通过 `/model` 命令或快捷键 `Ctrl+L` 切换模型。
@@ -112,7 +112,7 @@ pi --provider openai --model gpt-6-astra
 使用以下最小命令验证调用：
 
 ```bash
-pi --provider openai --model gpt-6-astra --no-session --no-tools -p "只回复 OK"
+pi --provider openai --model gpt-6.2-astra --no-session --no-tools -p "只回复 OK"
 ```
 
 ::: warning 真实调用与扣费说明

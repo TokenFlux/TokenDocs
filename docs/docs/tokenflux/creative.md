@@ -17,7 +17,7 @@
 点击输入框左侧的 `选择模型`，从列表中选择图像模型。可用模型和各档价格以[模型广场](https://tokenflux.dev/models)为准。
 
 <div style="text-align: center;">
-  <img src="/images/creative/step-01-select-model.png" alt="创作台的模型下拉列表，红框标出 gpt-image-2" />
+  <img src="/images/creative/step-01-select-model.png" alt="创作台的模型下拉列表，包含 gpt-image-2.5-sunburst 等可选图像模型" />
 </div>
 
 ## 生成图片

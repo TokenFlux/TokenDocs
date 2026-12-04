@@ -1,6 +1,6 @@
 ---
 verifiedAt: '2026-10-13'
-verifiedWith: 'macOS 27.0.1 (arm64); Hermes v0.21.6, Python 3.14.7; source installation, config.yaml and .env configuration, gpt-6-astra chat.'
+verifiedWith: 'macOS 27.0.1 (arm64); Hermes v0.21.6, Python 3.14.7; source installation, config.yaml and .env configuration, gpt-6.2-astra chat.'
 ---
 
 # Hermes Guide
@@ -45,7 +45,7 @@ If `HERMES_HOME` is set, use the directory it specifies. Both `config.yaml` and 
 
    ```yaml
    model:
-     default: 'gpt-6-astra'
+     default: 'gpt-6.2-astra'
      provider: 'custom'
      base_url: 'https://tokenflux.dev/v1'
    ```

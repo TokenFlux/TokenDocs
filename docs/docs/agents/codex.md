@@ -1,6 +1,6 @@
 ---
 verifiedAt: '2026-10-11'
-verifiedWith: 'macOS 27.0.1（arm64）；Codex CLI 0.162.1；手动供应商配置，CODEX_API_KEY 临时认证；ChatGPT 分组的 gpt-6-astra 经 Responses 返回 OK，已核对使用记录。'
+verifiedWith: 'macOS 27.0.1（arm64）；Codex CLI 0.162.1；手动供应商配置，CODEX_API_KEY 临时认证；ChatGPT 分组的 gpt-6.2-astra 经 Responses 返回 OK，已核对使用记录。'
 ---
 
 # Codex 使用指南
@@ -100,14 +100,14 @@ Codex CLI 与官方 IDE 扩展共享 `config.toml` 配置层。通过 Zed 的 Co
 
 **第二步：写入 `config.toml`**
 
-模型可选择 `gpt-6-astra` 或 `gpt-6.1-sol`，以 Key 所属分组支持的模型为准。下面以 `gpt-6-astra` 为例。
+模型可选择 `gpt-6.2-astra` 或 `gpt-6.2-sol`，以 Key 所属分组支持的模型为准。下面以 `gpt-6.2-astra` 为例。
 
 在配置目录中创建或编辑 `config.toml`，确保以下内容位于文件开头：
 
 ```toml
 model_provider = "tokenflux"
-model = "gpt-6-astra"
-review_model = "gpt-6-astra"
+model = "gpt-6.2-astra"
+review_model = "gpt-6.2-astra"
 model_reasoning_effort = "xhigh"
 
 [model_providers.tokenflux]
@@ -185,7 +185,7 @@ git clone https://github.com/smartcmd/codex-context-window.git ~/.codex/skills/c
 ```text
 安装这个 Skill：https://github.com/smartcmd/codex-context-window
 
-然后将 gpt-6-astra 的上下文窗口调整为 1M，自动压缩阈值设置为 900k。
+然后将 gpt-6.2-astra 的上下文窗口调整为 1M，自动压缩阈值设置为 900k。
 ```
 
 ### 配置模型
@@ -193,7 +193,7 @@ git clone https://github.com/smartcmd/codex-context-window.git ~/.codex/skills/c
 新开一个任务让 `Codex` 发现 Skill，然后发送：
 
 ```text
-将 gpt-6-astra 的上下文窗口调整为 1M，自动压缩阈值设置为 900k。
+将 gpt-6.2-astra 的上下文窗口调整为 1M，自动压缩阈值设置为 900k。
 ```
 
 Skill 会依次确认目标模型、原始窗口大小、有效窗口比例和自动压缩策略，确认后才写入配置。有效比例保持默认的 `95%` 即可（1M 原始窗口对应可用上下文为 `950000` token，状态栏显示折算后的数值）。配置完成后重启 `Codex`。
@@ -207,6 +207,6 @@ Skill 会依次确认目标模型、原始窗口大小、有效窗口比例和�
 
 ## codex-auto-review
 
-`ChatGPT`、`ChatGPT (Azure)` 和 `ChatGPT (不稳定)` 分组当前默认将 `codex-auto-review` 重定向到 `gpt-6.1-sol`。
+`ChatGPT`、`ChatGPT (Azure)` 和 `ChatGPT (不稳定)` 分组当前默认将 `codex-auto-review` 重定向到 `gpt-6.2-sol`。
 
 如需使用其他模型，可以在 [API 密钥页面](https://tokenflux.dev/keys) 设置该 Key 的模型重定向。目标模型须在所选分组中可用，价格可在 [模型广场](https://tokenflux.dev/models) 查看。

@@ -1,6 +1,6 @@
 ---
 verifiedAt: '2026-10-11'
-verifiedWith: 'macOS 27.0.1（arm64）；OpenCode 1.18.30；手动 opencode.json 配置、普通 Key；ChatGPT 分组的 gpt-6-astra 返回 OK，已核对使用记录。'
+verifiedWith: 'macOS 27.0.1（arm64）；OpenCode 1.18.30；手动 opencode.json 配置、普通 Key；ChatGPT 分组的 gpt-6.2-astra 返回 OK，已核对使用记录。'
 ---
 
 # OpenCode 使用指南
@@ -101,7 +101,7 @@ scoop install opencode
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "openai/gpt-6-astra",
+  "model": "openai/gpt-6.2-astra",
   "provider": {
     "openai": {
       "options": {
@@ -134,12 +134,12 @@ opencode
 
 ## 使用复合 Key
 
-[复合 Key](/docs/tokenflux/composite-key) 要求请求中的模型 ID 带分组前缀。假设已将 `GPT` 前缀映射到支持 `gpt-6-astra` 的分组，可以使用下面的 `opencode.json`：
+[复合 Key](/docs/tokenflux/composite-key) 要求请求中的模型 ID 带分组前缀。假设已将 `GPT` 前缀映射到支持 `gpt-6.2-astra` 的分组，可以使用下面的 `opencode.json`：
 
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "tokenflux/GPT/gpt-6-astra",
+  "model": "tokenflux/GPT/gpt-6.2-astra",
   "provider": {
     "tokenflux": {
       "npm": "@ai-sdk/openai",
@@ -149,8 +149,8 @@ opencode
         "apiKey": "YOUR_API_KEY"
       },
       "models": {
-        "GPT/gpt-6-astra": {
-          "name": "GPT-6 Astra (TokenFlux)",
+        "GPT/gpt-6.2-astra": {
+          "name": "GPT-6.2 Astra (TokenFlux)",
           "reasoning": true,
           "tool_call": true,
           "modalities": {
@@ -168,7 +168,7 @@ opencode
 }
 ```
 
-将 `YOUR_API_KEY` 替换为复合 Key，`GPT` 替换为该 Key 上实际配置的前缀。`tokenflux` 是 OpenCode 中的供应商标识，请求发送的模型 ID 是 `GPT/gpt-6-astra`。
+将 `YOUR_API_KEY` 替换为复合 Key，`GPT` 替换为该 Key 上实际配置的前缀。`tokenflux` 是 OpenCode 中的供应商标识，请求发送的模型 ID 是 `GPT/gpt-6.2-astra`。
 
 `limit` 是示例设置的客户端 Token 预算，可按模型与分组的实际能力调整。添加其他模型时，还需填写相应的工具调用、输入类型和思考能力，字段见 [OpenCode 自定义供应商文档](https://opencode.ai/docs/providers/#custom-provider)。
 
@@ -178,13 +178,13 @@ opencode
 
 ```bash
 opencode models
-opencode run -m openai/gpt-6-astra "只回复 OK"
+opencode run -m openai/gpt-6.2-astra "只回复 OK"
 ```
 
 使用上面的复合 Key 示例时，测试命令为：
 
 ```bash
-opencode run -m tokenflux/GPT/gpt-6-astra "只回复 OK"
+opencode run -m tokenflux/GPT/gpt-6.2-astra "只回复 OK"
 ```
 
 `opencode models` 展示客户端模型目录，不会验证 TokenFlux 的 API Key、地址或模型权限。`opencode run` 会真实调用并扣费，收到回复后可在 [使用记录](https://tokenflux.dev/usage) 中确认请求。

@@ -33,14 +33,14 @@ Keep the terminal running and open `http://127.0.0.1:3080` in your browser. Use 
 2. Open **Settings → Models**, choose **Add model provider**, and select **Custom model API**.
 3. Enter the values below and save. Follow the button labels in your installed client.
 
-| Field        | Value                                                    |
-| ------------ | -------------------------------------------------------- |
-| Provider ID  | `tokenflux` (cannot be renamed after creation)           |
-| Display name | `TokenFlux`                                              |
-| Base URL     | `https://tokenflux.dev/v1`                               |
-| API protocol | `OpenAI Responses` (`openai-responses`)                  |
-| API key      | Your TokenFlux API key                                   |
-| Model ID     | `gpt-6-astra`, or a full model ID supported by the group |
+| Field        | Value                                                      |
+| ------------ | ---------------------------------------------------------- |
+| Provider ID  | `tokenflux` (cannot be renamed after creation)             |
+| Display name | `TokenFlux`                                                |
+| Base URL     | `https://tokenflux.dev/v1`                                 |
+| API protocol | `OpenAI Responses` (`openai-responses`)                    |
+| API key      | Your TokenFlux API key                                     |
+| Model ID     | `gpt-6.2-astra`, or a full model ID supported by the group |
 
 Add models manually, or use **Fetch available models** to select and add them. With a [composite key](/en/docs/tokenflux/composite-key), include the required model prefix.
 

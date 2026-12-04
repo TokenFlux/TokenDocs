@@ -1,6 +1,6 @@
 ---
 verifiedAt: '2026-10-11'
-verifiedWith: 'macOS 27.0.1 (arm64); Pi 1.0.4; isolated configuration directory with an openai override in models.json and an API key in auth.json; gpt-6-astra returned OK with tools disabled, confirmed in usage logs.'
+verifiedWith: 'macOS 27.0.1 (arm64); Pi 1.0.4; isolated configuration directory with an openai override in models.json and an API key in auth.json; gpt-6.2-astra returned OK with tools disabled, confirmed in usage logs.'
 ---
 
 # Pi Guide
@@ -50,7 +50,7 @@ Seeing the version number confirms the installation succeeded.
 Follow [Create API Key](/en/docs/tokenflux/create-apikey) to generate an API key, selecting the `ChatGPT` group.
 
 ::: tip Model Availability
-This guide uses `gpt-6-astra` as an example. For the full list of available models, refer to [Models](https://tokenflux.dev/models) and the models supported by your selected key group.
+This guide uses `gpt-6.2-astra` as an example. For the full list of available models, refer to [Models](https://tokenflux.dev/models) and the models supported by your selected key group.
 :::
 
 ### 2. Configure models.json
@@ -94,7 +94,7 @@ Pi saves credentials in `~/.pi/agent/auth.json` (or `%USERPROFILE%\.pi\agent\aut
 Run the following command to check matching models in Pi:
 
 ```bash
-pi --list-models gpt-6-astra
+pi --list-models gpt-6.2-astra
 ```
 
 ### Interactive Session
@@ -102,7 +102,7 @@ pi --list-models gpt-6-astra
 Launch an interactive session by specifying the provider and model:
 
 ```bash
-pi --provider openai --model gpt-6-astra
+pi --provider openai --model gpt-6.2-astra
 ```
 
 Once Pi is running, you can also switch models inside the session using the `/model` command or the `Ctrl+L` shortcut.
@@ -112,7 +112,7 @@ Once Pi is running, you can also switch models inside the session using the `/mo
 Run the following minimal command to verify the setup:
 
 ```bash
-pi --provider openai --model gpt-6-astra --no-session --no-tools -p "Reply with OK only"
+pi --provider openai --model gpt-6.2-astra --no-session --no-tools -p "Reply with OK only"
 ```
 
 ::: warning Real Calls and Billing Notice

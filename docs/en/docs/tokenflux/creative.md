@@ -17,7 +17,7 @@ The mode button on the right of the prompt box switches how the studio works.
 Click `Select a model` on the left of the prompt box and pick an image model from the list. Available models and their pricing are subject to the current [Models](https://tokenflux.dev/models) page.
 
 <div style="text-align: center;">
-  <img src="/images/creative/step-01-select-model.png" alt="The model dropdown in the Creative Studio, with gpt-image-2 outlined in red" />
+  <img src="/images/creative/step-01-select-model.png" alt="The model dropdown in the Creative Studio, showing available image models including gpt-image-2.5-sunburst" />
 </div>
 
 ## Generating an Image

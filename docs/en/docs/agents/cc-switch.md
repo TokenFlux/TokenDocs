@@ -1,6 +1,6 @@
 ---
 verifiedAt: '2026-10-14'
-verifiedWith: 'macOS 27.0.1 (arm64); CC-Switch 4.0.8, Codex CLI 0.162.1; console import, provider switching, balance queries, gpt-6-astra chat.'
+verifiedWith: 'macOS 27.0.1 (arm64); CC-Switch 4.0.8, Codex CLI 0.162.1; console import, provider switching, balance queries, gpt-6.2-astra chat.'
 ---
 
 # CC-Switch

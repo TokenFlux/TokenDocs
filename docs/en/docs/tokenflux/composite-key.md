@@ -46,14 +46,14 @@ Write the model ID as `prefix/model ID`:
 
 ```json
 {
-  "model": "GPT/gpt-6-astra",
+  "model": "GPT/gpt-6.2-astra",
   "messages": [{ "role": "user", "content": "Hello" }]
 }
 ```
 
 With the bindings above, the two groups are called like this:
 
-- `GPT/gpt-6-astra` - routed to the OpenAI group
+- `GPT/gpt-6.2-astra` - routed to the OpenAI group
 - `Claude/claude-sonnet-5-5` - routed to the Anthropic group
 
 ::: warning Only the first slash is used
@@ -63,7 +63,7 @@ If the model ID itself contains slashes, only the **first** slash separates the 
 The native Gemini endpoint takes the prefix in the model path:
 
 ```text
-POST /v1beta/models/Gemini/gemini-2.5-pro:generateContent
+POST /v1beta/models/Gemini/gemini-4-neon:generateContent
 ```
 
 ## Model Lists

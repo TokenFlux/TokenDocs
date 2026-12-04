@@ -40,7 +40,7 @@ npx @deepseek-ai/dsh web
 | API 地址  | `https://tokenflux.dev/v1`               |
 | API 协议  | `OpenAI Responses`（`openai-responses`） |
 | API Key   | 你的 TokenFlux API Key                   |
-| 模型 ID   | `gpt-6-astra`，或分组支持的完整模型 ID   |
+| 模型 ID   | `gpt-6.2-astra`，或分组支持的完整模型 ID |
 
 可手动添加模型，也可点击「获取可用模型」后勾选并添加。使用 [复合 Key](/docs/tokenflux/composite-key) 时，模型 ID 要带对应前缀。
 

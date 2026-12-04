@@ -46,14 +46,14 @@
 
 ```json
 {
-  "model": "GPT/gpt-6-astra",
+  "model": "GPT/gpt-6.2-astra",
   "messages": [{ "role": "user", "content": "Hello" }]
 }
 ```
 
 按上面的绑定，两个分组分别这样调用：
 
-- `GPT/gpt-6-astra` — 走 OpenAI 分组
+- `GPT/gpt-6.2-astra` — 走 OpenAI 分组
 - `Claude/claude-sonnet-5-5` — 走 Anthropic 分组
 
 ::: warning 只按第一个斜杠拆分
@@ -63,7 +63,7 @@
 Gemini 原生入口把前缀放在模型路径里：
 
 ```text
-POST /v1beta/models/Gemini/gemini-2.5-pro:generateContent
+POST /v1beta/models/Gemini/gemini-4-neon:generateContent
 ```
 
 ## 模型列表

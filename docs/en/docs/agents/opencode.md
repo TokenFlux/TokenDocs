@@ -1,6 +1,6 @@
 ---
 verifiedAt: '2026-10-11'
-verifiedWith: 'macOS 27.0.1 (arm64); OpenCode 1.18.30; manual opencode.json configuration with a regular key; gpt-6-astra in the ChatGPT group returned OK, confirmed in usage logs.'
+verifiedWith: 'macOS 27.0.1 (arm64); OpenCode 1.18.30; manual opencode.json configuration with a regular key; gpt-6.2-astra in the ChatGPT group returned OK, confirmed in usage logs.'
 ---
 
 # OpenCode Guide
@@ -101,7 +101,7 @@ Copy the following content into `opencode.json` and replace `YOUR_API_KEY` with 
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "openai/gpt-6-astra",
+  "model": "openai/gpt-6.2-astra",
   "provider": {
     "openai": {
       "options": {
@@ -134,12 +134,12 @@ Then run:
 
 ## Use a Composite Key
 
-A [composite key](/en/docs/tokenflux/composite-key) requires a group prefix in the requested model ID. If you have mapped the `GPT` prefix to a group that supports `gpt-6-astra`, you can use this `opencode.json`:
+A [composite key](/en/docs/tokenflux/composite-key) requires a group prefix in the requested model ID. If you have mapped the `GPT` prefix to a group that supports `gpt-6.2-astra`, you can use this `opencode.json`:
 
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "tokenflux/GPT/gpt-6-astra",
+  "model": "tokenflux/GPT/gpt-6.2-astra",
   "provider": {
     "tokenflux": {
       "npm": "@ai-sdk/openai",
@@ -149,8 +149,8 @@ A [composite key](/en/docs/tokenflux/composite-key) requires a group prefix in t
         "apiKey": "YOUR_API_KEY"
       },
       "models": {
-        "GPT/gpt-6-astra": {
-          "name": "GPT-6 Astra (TokenFlux)",
+        "GPT/gpt-6.2-astra": {
+          "name": "GPT-6.2 Astra (TokenFlux)",
           "reasoning": true,
           "tool_call": true,
           "modalities": {
@@ -168,7 +168,7 @@ A [composite key](/en/docs/tokenflux/composite-key) requires a group prefix in t
 }
 ```
 
-Replace `YOUR_API_KEY` with your composite key and `GPT` with the prefix configured on that key. `tokenflux` is the provider ID within OpenCode; the model ID sent in the request is `GPT/gpt-6-astra`.
+Replace `YOUR_API_KEY` with your composite key and `GPT` with the prefix configured on that key. `tokenflux` is the provider ID within OpenCode; the model ID sent in the request is `GPT/gpt-6.2-astra`.
 
 The `limit` values are example client token budgets; adjust them to the capabilities of your model and group. When adding other models, also specify their tool calling, input types, and reasoning capabilities. See the [OpenCode custom provider documentation](https://opencode.ai/docs/providers/#custom-provider) for the fields.
 
@@ -178,13 +178,13 @@ Test the regular-key configuration above with:
 
 ```bash
 opencode models
-opencode run -m openai/gpt-6-astra "Reply with OK only"
+opencode run -m openai/gpt-6.2-astra "Reply with OK only"
 ```
 
 For the composite-key example, use:
 
 ```bash
-opencode run -m tokenflux/GPT/gpt-6-astra "Reply with OK only"
+opencode run -m tokenflux/GPT/gpt-6.2-astra "Reply with OK only"
 ```
 
 `opencode models` displays the client's model catalog; it does not validate your TokenFlux API key, URL, or model permissions. `opencode run` makes a real, billed call. After receiving a reply, confirm the request in the [usage logs](https://tokenflux.dev/usage).
