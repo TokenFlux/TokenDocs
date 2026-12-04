@@ -26,7 +26,6 @@ Follow the guide for your client. To manage keys and models together, use [tf-cl
 | ---------------------------------------------------- | ----------------------------------------------- |
 | [Claude Code](/en/docs/agents/claude-code)           | Anthropic's official CLI, terminal coding       |
 | [Codex](/en/docs/agents/codex)                       | OpenAI's official CLI and desktop app           |
-| [Codex++](/en/docs/agents/codex-plus-plus)           | Adds extra capabilities on top of Codex         |
 | [OpenCode](/en/docs/agents/opencode)                 | Open-source terminal agent with model switching |
 | [Pi](/en/docs/agents/pi)                             | Extensible terminal coding agent                |
 | [DeepSeek Harness](/en/docs/agents/deepseek-harness) | Desktop and Web UI with custom model APIs       |

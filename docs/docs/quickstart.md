@@ -26,7 +26,6 @@ TokenFlux 是统一的大语言模型接口：通过统一的 API Key 在各类�
 | ------------------------------------------------- | ----------------------------------- |
 | [Claude Code](/docs/agents/claude-code)           | Anthropic 官方 CLI，终端编程        |
 | [Codex](/docs/agents/codex)                       | OpenAI 官方 CLI 与桌面端            |
-| [Codex++](/docs/agents/codex-plus-plus)           | 给 Codex 加装增强能力               |
 | [OpenCode](/docs/agents/opencode)                 | 开源终端 Agent，多模型切换          |
 | [Pi](/docs/agents/pi)                             | 可扩展的终端编程 Agent              |
 | [DeepSeek Harness](/docs/agents/deepseek-harness) | 支持自定义模型接口的桌面端与 Web UI |
