@@ -37,7 +37,7 @@ Total = 0.0715 inference credits
 
 For actual calculations, use the final prices in the [model marketplace](https://tokenflux.dev/models), which already include the multiplier. For cached requests, check whether the protocol's input count includes cached tokens and which cache read/write prices apply, so overlapping counts are not added twice. Refer to the [usage logs](https://tokenflux.dev/usage) for actual charges.
 
-Inference credits are not CNY amounts. Check the amount payable and the allowance received on the [top-up/subscription page](https://tokenflux.dev/purchase); transaction fees are described below.
+Inference credits are not CNY amounts. Check the amount payable and the allowance received on the [top-up/subscription page](https://tokenflux.dev/purchase).
 
 ## Purchase Methods
 
@@ -57,11 +57,13 @@ Several different plans can be active at once. The allowance expiring soonest is
 
 Billed by actual usage, with no time limit.
 
+<!--
 ## Payment and Fees
 
 Top-ups are processed through Stripe. Alipay and other former channels have all been migrated.
 
 Each transaction carries a **fixed fee of 2.7 CNY**. The variable fee (2.2% of the transaction total) has been waived. The fixed fee does not scale with the amount, so larger single top-ups spread that cost further.
+-->
 
 ## Plan Name Mapping
 
