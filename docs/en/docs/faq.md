@@ -16,11 +16,11 @@ Treat the results as a reference only, not as the sole basis for judging whether
 
 For image generation through the API, choose a group based on the model you need:
 
-| Group           | Example models                                  |
-| --------------- | ----------------------------------------------- |
-| `ChatGPT Image` | `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst` |
-| `Google Image`  | `gemini-3.1-flash-image`, `nano-banana-pro`     |
-| `Grok Image`    | `grok-imagine-image-2.0`                        |
+| Group           | Example models                                        |
+| --------------- | ----------------------------------------------------- |
+| `ChatGPT Image` | `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`       |
+| `Google Image`  | `nano-banana-2`, `nano-banana-2.1`, `nano-banana-pro` |
+| `Grok Image`    | `grok-imagine-image-2.0`                              |
 
 Select the corresponding group when creating an API key. Check the [model marketplace](https://tokenflux.dev/models) for the full model list and current multipliers. In the web [Creative Studio](/en/docs/tokenflux/creative), select a model directly; no API key is needed.
 
