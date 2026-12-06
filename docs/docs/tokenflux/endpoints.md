@@ -45,6 +45,37 @@ OpenAI 格式和 Anthropic 格式不接受通过查询参数传 Key，会返回 
 
 使用[复合 Key](/docs/tokenflux/composite-key) 时，模型 ID 需要带前缀，Gemini 格式的前缀写在路径中。
 
+## DeepSeek 独立工具
+
+`DeepSeek` 分组除对话模型外，还提供 5 个独立的工具接口。这些接口不接收 `model` 参数，因此**只能使用绑定了 `DeepSeek` 分组的普通 API Key**（不支持[复合 Key](/docs/tokenflux/composite-key)），认证头与上方 OpenAI / Anthropic 格式一致。
+
+使用 `https://tokenflux.dev` 时请求 `/v1/tools/...`；若配置了带 `/v1` 的地址 `https://tokenflux.dev/v1`，对应路径为 `/tools/...`。
+
+| 工具              | 请求路径                | 请求格式              | 必填参数与说明                                                              |
+| ----------------- | ----------------------- | --------------------- | --------------------------------------------------------------------------- |
+| `deepseek-search` | `POST /v1/tools/search` | `application/json`    | `query`（搜索关键词）；返回 JSON 搜索结果                                   |
+| `deepseek-fetch`  | `POST /v1/tools/fetch`  | `application/json`    | `url`（目标网页地址）；返回抓取后的 JSON / Markdown 内容                    |
+| `deepseek-ocr`    | `POST /v1/tools/ocr`    | `multipart/form-data` | `file`（文档或图片，可选 `purpose` 字段）；返回 JSON（含 `page_count`）     |
+| `deepseek-tts`    | `POST /v1/tools/tts`    | `application/json`    | `text`（合成文本，可配合 `voice_id`）；直接返回音频字节流（如 `audio/wav`） |
+| `deepseek-asr`    | `POST /v1/tools/asr`    | `multipart/form-data` | `file`（音频文件）；返回 JSON（含 `duration_ms`）                           |
+
+`OCR` 与 `ASR` 的 multipart 请求体总大小上限为 104 MiB。上表中的工具名称用于[模型广场](https://tokenflux.dev/models)计价展示与[使用记录](https://tokenflux.dev/usage)统计，调用时不需要在请求体中填写 `model`。
+
+```bash
+# JSON 请求示例（Search）
+curl -X POST 'https://tokenflux.dev/v1/tools/search' \
+  -H 'Authorization: Bearer <Key>' \
+  -H 'Content-Type: application/json' \
+  -d '{"query": "TokenFlux"}'
+
+# Multipart 文件上传示例（OCR）
+curl -X POST 'https://tokenflux.dev/v1/tools/ocr' \
+  -H 'Authorization: Bearer <Key>' \
+  -F 'file=@document.pdf'
+```
+
+**与聊天内置搜索的区别**：`POST /v1/tools/search`（以及配套抓取网页的 `POST /v1/tools/fetch`）是独立的纯工具接口，直接返回搜索或抓取结果，不经过对话模型推理；而在对话接口（`/v1/responses`、`/v1/chat/completions`、`/v1/messages`）中通过模型工具调用触发的联网搜索，或搭配对话模型（如 `deepseek-flash`、`deepseek-v4-pro`）使用的 `/v1/alpha/search`，属于模型推理流程中的搜索能力，需要指定对话模型并按对应链路计费。
+
 ## 相关入口
 
 - [查询用量 API](/docs/api/usage)

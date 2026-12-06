@@ -18,7 +18,7 @@ For image generation through the API, choose a group based on the model you need
 
 | Group           | Example models                                        |
 | --------------- | ----------------------------------------------------- |
-| `ChatGPT Image` | `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`       |
+| `ChatGPT Image` | `gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`       |
 | `Google Image`  | `nano-banana-2`, `nano-banana-2.1`, `nano-banana-pro` |
 | `Grok Image`    | `grok-imagine-image-2.0`                              |
 

@@ -15,7 +15,7 @@ curl -N https://tokenflux.dev/v1/images/generations \
   -H "Authorization: Bearer $TOKENFLUX_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-image-2.5-sunburst",
+    "model": "gpt-image-2.6-sunburst",
     "prompt": "一只坐在窗边的橘猫，水彩风格",
     "n": 1,
     "stream": true,
@@ -28,7 +28,7 @@ curl -N https://tokenflux.dev/v1/images/generations \
 ```bash
 curl -N https://tokenflux.dev/v1/images/edits \
   -H "Authorization: Bearer $TOKENFLUX_API_KEY" \
-  -F "model=gpt-image-2.5-sunburst" \
+  -F "model=gpt-image-2.6-sunburst" \
   -F "image=@input.png" \
   -F "prompt=将背景替换为浅灰色，保持商品外观" \
   -F "n=1" \

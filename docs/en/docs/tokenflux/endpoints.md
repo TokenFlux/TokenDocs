@@ -45,6 +45,37 @@ The OpenAI and Anthropic formats do not accept a key in the query string and ret
 
 With a [composite key](/en/docs/tokenflux/composite-key), the model ID needs a prefix; on the Gemini format the prefix goes in the path.
 
+## DeepSeek Standalone Tools
+
+Besides chat models, the `DeepSeek` group provides five standalone tool endpoints. These endpoints accept no `model` parameter, so **you must use a regular API key bound to the `DeepSeek` group** ([composite keys](/en/docs/tokenflux/composite-key) are not supported). Authentication uses the same headers as the OpenAI and Anthropic formats above.
+
+Send requests to `/v1/tools/...` with `https://tokenflux.dev`, or `/tools/...` if your base URL already ends with `/v1` (`https://tokenflux.dev/v1`).
+
+| Tool              | Request path            | Content type          | Required fields and output                                                              |
+| ----------------- | ----------------------- | --------------------- | --------------------------------------------------------------------------------------- |
+| `deepseek-search` | `POST /v1/tools/search` | `application/json`    | `query` (search query); returns JSON search results                                     |
+| `deepseek-fetch`  | `POST /v1/tools/fetch`  | `application/json`    | `url` (target URL); returns fetched JSON / Markdown content                             |
+| `deepseek-ocr`    | `POST /v1/tools/ocr`    | `multipart/form-data` | `file` (document or image, optional `purpose`); returns JSON (includes `page_count`)    |
+| `deepseek-tts`    | `POST /v1/tools/tts`    | `application/json`    | `text` (text to synthesize, e.g. with `voice_id`); returns raw audio (e.g. `audio/wav`) |
+| `deepseek-asr`    | `POST /v1/tools/asr`    | `multipart/form-data` | `file` (audio file); returns JSON (includes `duration_ms`)                              |
+
+The total multipart request body limit for `OCR` and `ASR` is 104 MiB. Tool names such as `deepseek-search` are used for pricing in the [model marketplace](https://tokenflux.dev/models) and entries in [usage logs](https://tokenflux.dev/usage); do not pass a `model` field in the request body.
+
+```bash
+# JSON request example (Search)
+curl -X POST 'https://tokenflux.dev/v1/tools/search' \
+  -H 'Authorization: Bearer <Key>' \
+  -H 'Content-Type: application/json' \
+  -d '{"query": "TokenFlux"}'
+
+# Multipart upload example (OCR)
+curl -X POST 'https://tokenflux.dev/v1/tools/ocr' \
+  -H 'Authorization: Bearer <Key>' \
+  -F 'file=@document.pdf'
+```
+
+**Difference from chat built-in search**: `POST /v1/tools/search` (along with `POST /v1/tools/fetch` for webpage fetching) is a standalone tool API that returns search or fetch results directly without running a chat model. By contrast, web search triggered inside chat endpoints (`/v1/responses`, `/v1/chat/completions`, `/v1/messages`) or `/v1/alpha/search` paired with a chat model (such as `deepseek-flash` or `deepseek-v4-pro`) runs as part of model inference, requires a chat `model` ID, and is billed under that workflow.
+
 ## Related Pages
 
 - [Usage API](/en/docs/api/usage)

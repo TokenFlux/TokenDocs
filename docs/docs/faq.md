@@ -18,7 +18,7 @@
 
 | 分组            | 模型示例                                              |
 | --------------- | ----------------------------------------------------- |
-| `ChatGPT Image` | `gpt-image-2.5-flare`、`gpt-image-2.5-sunburst`       |
+| `ChatGPT Image` | `gpt-image-2.6-flare`、`gpt-image-2.6-sunburst`       |
 | `Google Image`  | `nano-banana-2`、`nano-banana-2.1`、`nano-banana-pro` |
 | `Grok Image`    | `grok-imagine-image-2.0`                              |
 
