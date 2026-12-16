@@ -1,13 +1,13 @@
 ---
-verifiedAt: '2026-10-11'
-verifiedWith: 'macOS 27.0.1 (arm64); Codex CLI 0.162.1; manual provider configuration with a temporary CODEX_API_KEY credential; gpt-6.2-astra in the ChatGPT group returned OK through Responses, confirmed in usage logs.'
+verifiedAt: '2026-12-16'
+verifiedWith: 'macOS 27.3 (arm64), desktop app 26.1212.41730. Added and switched to TokenFlux in the app, authenticated via an environment variable, and received a Responses reply from gpt-6.2-astra.'
 ---
 
 # Codex Guide
 
 `Codex` is an AI Agent tool designed for code generation, modification, and review.
 
-This test covered only the CLI request with a regular key described above. Codex App, CC-Switch import, `auth.json` authentication, WebSocket, and remote compaction were not tested in this run.
+The October 11, 2026 test also verified a regular-key Responses request in Codex CLI `0.162.1`. It used a manually configured provider, `CODEX_API_KEY`, and `gpt-6.2-astra` in the ChatGPT group. The request was confirmed in the usage logs.
 
 ## Installation
 
@@ -23,6 +23,7 @@ Choose the installer for your system:
 - [Codex App for Windows](https://get.microsoft.com/installer/download/9PLM9XGG6VKS?cid=website_cta_psi)
 - [Codex App for macOS (Apple Silicon)](https://persistent.oaistatic.com/codex-app-prod/Codex.dmg)
 - [Codex App for macOS (Intel)](https://persistent.oaistatic.com/codex-app-prod/Codex-latest-x64.dmg)
+- [Linux desktop installation guide (preview)](https://learn.chatgpt.com/docs/linux/linux-app)
 
 After downloading, follow the system prompts to install and launch it.
 
@@ -74,14 +75,99 @@ After installation, choose one of the following methods to connect `Codex` to `T
 <DocsTabs default-tab="cc-switch-setup">
   <DocsTab title="Use CC-Switch" name="cc-switch-setup">
 
-Using `CC-Switch` is recommended for centralized configuration.
+1. [Install CC-Switch](/en/docs/agents/cc-switch#installation) and [create an API key](/en/docs/tokenflux/create-apikey).
+2. In the key list, open **More** for that key and choose **Import to CCS**. Select **Codex** and your model, then confirm the import in CC-Switch. For details, see [Add a Provider](/en/docs/agents/cc-switch#add-a-provider).
+3. On the **Codex** page in CC-Switch, switch to the imported TokenFlux provider, then restart Codex CLI or the desktop app.
 
-Steps:
+  </DocsTab>
 
-1. Follow [Create API Key](/en/docs/tokenflux/create-apikey) to generate an API key.
-2. In the key list, click "More" on that key and choose "Import to CCS", then confirm the import in the `CC-Switch` window. See [CC-Switch](/en/docs/agents/cc-switch) for details.
-3. Enable the imported TokenFlux provider on the `Codex` page in `CC-Switch`.
-4. Restart `Codex` or `Codex App`.
+  <DocsTab title="Codex App Setup" name="app-setup">
+
+[Create an API key](/en/docs/tokenflux/create-apikey) in a group that offers your model and supports the Responses API. The screenshots show macOS. If **Model Providers** is missing from Settings, use the Manual Setup tab.
+
+**Add a custom provider**
+
+Open the app settings. Under **Coding**, click **Model Providers** (1), click **Add** (2), and select **Gateway or custom provider** (3).
+
+<div style="text-align: center;">
+  <img src="/images/codex/01-add-provider.png" width="960" alt="Model Providers, Add, and Gateway or custom provider marked in order" />
+</div>
+
+Open the **Authentication** dropdown (4) and select **Environment variable** (5).
+
+<div style="text-align: center;">
+  <img src="/images/codex/02-authentication.png" width="555" alt="Authentication dropdown and Environment variable option marked" />
+</div>
+
+**Fill in and save the provider**
+
+1. Enter `TokenFlux` for **Name**.
+2. Enter `https://tokenflux.dev/v1` for **Base URL**.
+3. Enter the variable name `TOKENFLUX_API_KEY` for **API key environment variable**.
+4. Enable **Set as current provider** to switch to TokenFlux immediately. You can also leave it off and switch later.
+5. Click **Save**.
+
+<div style="text-align: center;">
+  <img src="/images/codex/03-provider-configuration.png" width="620" alt="Completed TokenFlux form with the name, URL, environment variable name, current provider toggle, and Save button marked" />
+</div>
+
+**Launch the app with your API key**
+
+Quit the app completely (`⌘Q` on macOS), then follow the instructions for your operating system.
+
+**Windows**
+
+1. In the Start menu, search for and open **Edit environment variables for your account**.
+2. Under **User variables**, click **New**. Enter `TOKENFLUX_API_KEY` as the variable name and paste your API key as the value. Click **OK** in both dialogs to save.
+3. Reopen the app from the Start menu. If it still reports a missing environment variable, sign out of Windows, sign back in, and reopen the app.
+
+**macOS**
+
+Run this command in `zsh`. Paste your key at the prompt and press Enter. The terminal hides the key as you enter it.
+
+```zsh
+(
+  read -rs 'tokenflux_key?TokenFlux API Key: ' &&
+    [[ -n "$tokenflux_key" ]] &&
+    printf '\n' &&
+    open -b com.openai.codex --env "TOKENFLUX_API_KEY=$tokenflux_key"
+)
+```
+
+**Linux**
+
+After installing the desktop preview, run this command in `bash`. Paste your key at the prompt and press Enter.
+
+```bash
+(
+  IFS= read -rs -p 'TokenFlux API Key: ' tokenflux_key &&
+    [[ -n "$tokenflux_key" ]] &&
+    printf '\n' &&
+    TOKENFLUX_API_KEY="$tokenflux_key" chatgpt
+)
+```
+
+The macOS and Linux commands supply the key for a single app launch. Run the command again after quitting the app.
+
+**Switch providers and test the connection**
+
+If you left **Set as current provider** off, return to **Model Providers**, click **…** next to **TokenFlux** (1), and select **Switch provider** (2).
+
+<div style="text-align: center;">
+  <img src="/images/codex/04-switch-provider.png" width="370" alt="Provider menu button and Switch provider option marked" />
+</div>
+
+Click **New chat**. Click the current model at the bottom right of the composer (1), then click the model name in the popover (2) to open **Select model**. Choose a model available to your key’s group. This example uses **6.2 Astra** (3).
+
+<div style="text-align: center;">
+  <img src="/images/codex/05-model-menu.png" width="610" alt="Current model button and popover control for opening the model list marked" />
+</div>
+
+<div style="text-align: center;">
+  <img src="/images/codex/06-select-model.png" width="530" alt="6.2 Astra marked in the Select model list" />
+</div>
+
+Send `Reply with OK`. A reply confirms the connection.
 
   </DocsTab>
 

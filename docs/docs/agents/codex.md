@@ -1,13 +1,13 @@
 ---
-verifiedAt: '2026-10-11'
-verifiedWith: 'macOS 27.0.1（arm64）；Codex CLI 0.162.1；手动供应商配置，CODEX_API_KEY 临时认证；ChatGPT 分组的 gpt-6.2-astra 经 Responses 返回 OK，已核对使用记录。'
+verifiedAt: '2026-12-16'
+verifiedWith: 'macOS 27.3（arm64），桌面 App 26.1212.41730。通过图形界面添加并切换至 TokenFlux，使用环境变量认证，gpt-6.2-astra 经 Responses 返回测试回复。'
 ---
 
 # Codex 使用指南
 
 `Codex` 是一款专为代码生成、修改和审查设计的 AI Agent 工具。
 
-本次实测仅覆盖上述 CLI 普通 Key 请求。Codex App、CC-Switch 导入、`auth.json` 认证、WebSocket 和远程压缩未在本次实测。
+2026-10-11 也使用 Codex CLI `0.162.1` 验证过普通 Key 的 Responses 请求。测试使用手动供应商配置和 `CODEX_API_KEY`，模型为 ChatGPT 分组的 `gpt-6.2-astra`，已核对使用记录。
 
 ## 安装
 
@@ -23,6 +23,7 @@ verifiedWith: 'macOS 27.0.1（arm64）；Codex CLI 0.162.1；手动供应商配�
 - [Codex App for Windows](https://get.microsoft.com/installer/download/9PLM9XGG6VKS?cid=website_cta_psi)
 - [Codex App for macOS (Apple Silicon)](https://persistent.oaistatic.com/codex-app-prod/Codex.dmg)
 - [Codex App for macOS (Intel)](https://persistent.oaistatic.com/codex-app-prod/Codex-latest-x64.dmg)
+- [Linux 桌面版安装指南（预览版）](https://learn.chatgpt.com/docs/linux/linux-app)
 
 下载完成后，按照系统提示完成安装并启动即可。
 
@@ -69,19 +70,104 @@ npx @openai/codex
 
 ## 导入
 
-安装完成后，选择以下两种方式之一将 `Codex` 接入 `TokenFlux`。
+安装完成后，任选一种方式将 `Codex` 接入 `TokenFlux`。
 
 <DocsTabs default-tab="cc-switch-setup">
   <DocsTab title="使用 CC-Switch" name="cc-switch-setup">
 
-推荐使用 `CC-Switch` 统一管理配置。
+1. [安装 CC-Switch](/docs/agents/cc-switch#安装说明)并[创建 API Key](/docs/tokenflux/create-apikey)。
+2. 在密钥列表打开该 Key 的“更多”，选择“导入到 CCS”，选择 **Codex** 和要使用的模型，在 CC-Switch 中确认导入。详细步骤见 [添加供应商](/docs/agents/cc-switch#添加供应商)。
+3. 在 CC-Switch 的 **Codex** 页面切换至刚导入的 TokenFlux 供应商，然后重启 Codex CLI 或桌面 App。
 
-操作步骤：
+  </DocsTab>
 
-1. 按 [创建 API Key 教程](/docs/tokenflux/create-apikey) 生成 API Key。
-2. 在密钥列表里点击该 Key 的“更多”，选择“导入到 CCS”，在 `CC-Switch` 弹窗中确认导入。详细说明见 [CC-Switch](/docs/agents/cc-switch)。
-3. 在 `CC-Switch` 的 `Codex` 页面启用刚导入的 TokenFlux 供应商。
-4. 重启 `Codex` 或 `Codex App`。
+  <DocsTab title="Codex App 图形配置" name="app-setup">
+
+先[创建 API Key](/docs/tokenflux/create-apikey)，分组选包含目标模型且支持 Responses 接口的分组。截图来自 macOS。若设置中找不到 **Model Providers**，可使用「手动填写」配置。
+
+**添加自定义提供商**
+
+打开 App 的设置，在 **Coding** 下点 **Model Providers**（①），再点 **Add**（②），选择 **Gateway or custom provider**（③）。
+
+<div style="text-align: center;">
+  <img src="/images/codex/01-add-provider.png" width="960" alt="依次圈出 Model Providers、Add 和 Gateway or custom provider" />
+</div>
+
+打开 **Authentication** 的下拉菜单（④），选择 **Environment variable**（⑤）。
+
+<div style="text-align: center;">
+  <img src="/images/codex/02-authentication.png" width="555" alt="认证下拉菜单及 Environment variable 选项已圈出" />
+</div>
+
+**填写并保存**
+
+1. **Name** 填 `TokenFlux`。
+2. **Base URL** 填 `https://tokenflux.dev/v1`。
+3. **API key environment variable** 填变量名 `TOKENFLUX_API_KEY`。
+4. 要立即切换至 TokenFlux，打开 **Set as current provider**。也可保持关闭，稍后再切换。
+5. 点 **Save**。
+
+<div style="text-align: center;">
+  <img src="/images/codex/03-provider-configuration.png" width="620" alt="已填写的 TokenFlux 表单，按编号圈出名称、地址、环境变量名、当前提供商开关和保存按钮" />
+</div>
+
+**让 App 读取 API Key**
+
+完全退出 App（macOS 按 `⌘Q`），再按系统操作。
+
+**Windows**
+
+1. 在开始菜单搜索并打开「编辑帐户的环境变量」。
+2. 在「用户变量」下点「新建」，变量名填 `TOKENFLUX_API_KEY`，变量值粘贴实际的 Key，依次点「确定」保存并关闭窗口。
+3. 从开始菜单重新打开 App。如果仍提示缺少环境变量，注销 Windows 后重新登录，再打开 App。
+
+**macOS**
+
+在终端的 `zsh` 中运行以下命令。在提示处粘贴 Key 并按回车，输入时终端会隐藏 Key。
+
+```zsh
+(
+  read -rs 'tokenflux_key?TokenFlux API Key: ' &&
+    [[ -n "$tokenflux_key" ]] &&
+    printf '\n' &&
+    open -b com.openai.codex --env "TOKENFLUX_API_KEY=$tokenflux_key"
+)
+```
+
+**Linux**
+
+安装桌面预览版后，在 `bash` 中运行以下命令。按提示粘贴 Key 并按回车。
+
+```bash
+(
+  IFS= read -rs -p 'TokenFlux API Key: ' tokenflux_key &&
+    [[ -n "$tokenflux_key" ]] &&
+    printf '\n' &&
+    TOKENFLUX_API_KEY="$tokenflux_key" chatgpt
+)
+```
+
+macOS 和 Linux 上的命令只给本次启动的 App 提供 Key。完全退出后，重新运行对应命令。
+
+**切换并验证**
+
+如果保存时没有打开 **Set as current provider**，回到 **Model Providers**，点 **TokenFlux** 右侧的 **…**（①），选 **Switch provider**（②）。
+
+<div style="text-align: center;">
+  <img src="/images/codex/04-switch-provider.png" width="370" alt="圈出提供商右侧的更多按钮及 Switch provider 选项" />
+</div>
+
+点 **New chat**。在输入框右下角点当前模型（①），再点弹窗里的模型名（②），打开 **Select model** 列表。选择 Key 所属分组支持的模型，实测示例选 **6.2 Astra**（③）。
+
+<div style="text-align: center;">
+  <img src="/images/codex/05-model-menu.png" width="610" alt="圈出输入框的当前模型按钮，以及弹窗中展开模型列表的入口" />
+</div>
+
+<div style="text-align: center;">
+  <img src="/images/codex/06-select-model.png" width="530" alt="在 Select model 列表中圈出 6.2 Astra" />
+</div>
+
+发送 `只回复 OK`。收到回复即可确认连接成功。
 
   </DocsTab>
 
